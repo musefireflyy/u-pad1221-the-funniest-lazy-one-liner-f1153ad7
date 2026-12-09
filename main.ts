@@ -1,6 +1,6 @@
 // The Funniest Lazy One-Liner — u-pad1221-the-funniest-lazy-one-liner-f1153ad7
 // Writes one line about being lazy to /output/entry.txt (or $MAKEFUN_OUTPUT_DIR).
-// Revised pass: the gate below runs before any write, so an over-long line fails loud here instead of shipping a bad entry.
+// Submit-session pass: the gate below still runs before any write, and future self is still on leave.
 import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
 import { join } from "node:path";
 
@@ -20,4 +20,4 @@ mkdirSync(outDir, { recursive: true });
 const outFile = join(outDir, "entry.txt");
 writeFileSync(outFile, LINE, "utf8");
 chmodSync(outFile, 0o644);
-console.log(`Wrote ${LINE.length} characters to ${outFile}`);
+console.log(`Lazy line filed: ${LINE.length} characters to ${outFile}`);
